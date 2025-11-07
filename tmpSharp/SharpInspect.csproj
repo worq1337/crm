@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="SharpVectors.Wpf">
+      <HintPath>$(HOME)/.nuget/packages/sharpvectors.wpf/1.8.5/lib/net8.0-windows/SharpVectors.Wpf.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+
+# Build outputs
+**/bin/
+**/obj/
+
+# VS/Rider files
+.vs/
+*.user
+*.suo
+
+# Publish artifacts
+*.exe
+*.msix
+*.msixbundle
+*.appinstaller
+
+# Logs / temp
+*.log
+/.idea/

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 120 120"
+     width="512"
+     height="512">
+  <g fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round">
+    <path d="M18 52 L60 24 L102 52 V102 H18 Z" fill="#ffffff"/>
+    <rect x="44" y="70" width="32" height="32" fill="#28B6B3" stroke-width="0"/>
+    <rect x="36" y="62" width="16" height="32" rx="2"/>
+    <rect x="68" y="62" width="16" height="32" rx="2"/>
+    <path d="M18 52 H102"/>
+  </g>
+</svg>

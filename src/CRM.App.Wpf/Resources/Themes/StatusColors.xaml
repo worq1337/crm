@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- Цвета статусов (не зависят от темы) -->
+    
+    <!-- OK - зелёный -->
+    <SolidColorBrush x:Key="StatusOkBrush" Color="#10B981"/>
+    <SolidColorBrush x:Key="StatusOkBackgroundBrush" Color="#10B98115"/>
+    
+    <!-- LOW - янтарный -->
+    <SolidColorBrush x:Key="StatusLowBrush" Color="#F59E0B"/>
+    <SolidColorBrush x:Key="StatusLowBackgroundBrush" Color="#F59E0B15"/>
+    
+    <!-- CRITICAL - красный -->
+    <SolidColorBrush x:Key="StatusCriticalBrush" Color="#EF4444"/>
+    <SolidColorBrush x:Key="StatusCriticalBackgroundBrush" Color="#EF444415"/>
+    
+    <!-- NEGATIVE - тёмно-красный -->
+    <SolidColorBrush x:Key="StatusNegativeBrush" Color="#DC2626"/>
+    <SolidColorBrush x:Key="StatusNegativeBackgroundBrush" Color="#DC262615"/>
+    
+    <!-- Success -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#10B981"/>
+    
+    <!-- Warning -->
+    <SolidColorBrush x:Key="WarningBrush" Color="#F59E0B"/>
+    
+    <!-- Error -->
+    <SolidColorBrush x:Key="ErrorBrush" Color="#EF4444"/>
+    
+    <!-- Info -->
+    <SolidColorBrush x:Key="InfoBrush" Color="#3B82F6"/>
+    
+</ResourceDictionary>
+

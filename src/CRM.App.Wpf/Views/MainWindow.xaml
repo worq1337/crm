@@ -1,0 +1,309 @@
+<Window x:Class="CRM.App.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:svg="clr-namespace:SharpVectors.Converters;assembly=SharpVectors.Converters.Wpf"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="CRM Склад" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Window.Resources>
+    
+    <Window.InputBindings>
+        <KeyBinding Key="U" Modifiers="Ctrl" Command="{Binding CheckUpdatesCommand}"/>
+    </Window.InputBindings>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Хедер -->
+        <Border Grid.Row="0" 
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Логотип и название -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <!-- Логотип -->
+                    <Viewbox Width="32" Height="32" Margin="0,0,16,0">
+                        <svg:SvgViewbox Width="512"
+                                        Height="512"
+                                        Source="pack://application:,,,/Resources/Images/logo-header.svg"/>
+                    </Viewbox>
+                    
+                    <StackPanel>
+                        <TextBlock Text="CRM Склад"
+                                   FontSize="{DynamicResource FontSize24}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        
+                        <TextBlock Text="{Binding Version}"
+                                   FontSize="{DynamicResource FontSize12}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   Cursor="Hand"
+                                   MouseLeftButtonDown="Version_Click"
+                                   ToolTip="Нажмите для информации о программе"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <!-- Проверка обновлений -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,16,0">
+                    <Button Style="{StaticResource ButtonSecondary}"
+                            Command="{Binding CheckUpdatesCommand}"
+                            Padding="12,8">
+                        <StackPanel Orientation="Horizontal" >
+                            <Path Data="{StaticResource IconHistory}"
+                                  Width="16" Height="16"
+                                  Fill="{DynamicResource TextPrimaryBrush}"
+                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                  StrokeThickness="1.5"
+                                  Margin="0,0,8,0"/>
+                            <TextBlock Text="Проверить обновления"
+                                       FontSize="{DynamicResource FontSize12}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </StackPanel>
+                    </Button>
+                    <ProgressBar Width="80"
+                                 Margin="8,0,0,0"
+                                 Height="4"
+                                 Visibility="{Binding IsCheckingUpdates, Converter={StaticResource BoolToVisibilityConverter}}"
+                                 IsIndeterminate="True"/>
+                </StackPanel>
+                
+                <!-- Переключатель темы -->
+                <Button Grid.Column="2"
+                        Style="{StaticResource ButtonSecondary}"
+                        Command="{Binding ToggleThemeCommand}"
+                        Width="40" Height="40"
+                        Padding="8"
+                        ToolTip="Переключить тему">
+                    <Path Data="{StaticResource IconSun}"
+                          Fill="{DynamicResource TextPrimaryBrush}"
+                          Stroke="{DynamicResource TextPrimaryBrush}"
+                          StrokeThickness="2"
+                          Width="20" Height="20"
+                          Stretch="Uniform"
+                          x:Name="ThemeIcon"/>
+                </Button>
+                </Grid>
+        </Border>
+        
+        <TextBlock Grid.Row="1"
+                   Text="{Binding StatusMessage}"
+                   FontSize="{DynamicResource FontSize12}"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   Margin="32,8,32,0"/>
+        
+        <!-- Зона плиток -->
+        <ScrollViewer Grid.Row="2" 
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="32">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Заголовок -->
+                <TextBlock Grid.Row="0"
+                           Text="Модули"
+                           FontSize="{DynamicResource FontSize20}"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           Margin="0,0,0,24"/>
+                
+                <!-- Плитки модулей -->
+                <UniformGrid Grid.Row="1"
+                             Columns="3"
+                             Rows="3"
+                             HorizontalAlignment="Left">
+                    
+                    <!-- Плитка "Склад" - активная с анимацией -->
+                    <Border x:Name="WarehouseTile"
+                            Style="{StaticResource Card}"
+                            Width="280" Height="180"
+                            Margin="0,0,16,16"
+                            Cursor="Hand"
+                            MouseLeftButtonDown="WarehouseModule_Click"
+                            MouseEnter="WarehouseTile_MouseEnter"
+                            MouseLeave="WarehouseTile_MouseLeave">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.1"/>
+                        </Border.Effect>
+                        
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Иконка склада -->
+                            <Viewbox Grid.Row="0" Width="64" Height="64" 
+                                    HorizontalAlignment="Center"
+                                    Margin="0,8,0,0"
+                                    x:Name="TruckIcon"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Viewbox.RenderTransform>
+                                    <ScaleTransform x:Name="TruckScale" ScaleX="1" ScaleY="1"/>
+                                </Viewbox.RenderTransform>
+                                <svg:SvgViewbox Width="512"
+                                                Height="512"
+                                                Source="pack://application:,,,/Resources/Images/truck.svg"/>
+                            </Viewbox>
+                            
+                            <!-- Название и описание -->
+                            <StackPanel Grid.Row="1" 
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,16,0,0">
+                                <TextBlock Text="Склад"
+                                          FontSize="{DynamicResource FontSize20}"
+                                          FontWeight="SemiBold"
+                                          Foreground="{DynamicResource TextPrimaryBrush}"
+                                          HorizontalAlignment="Center"/>
+                                
+                                <TextBlock Text="Управление товарами и остатками"
+                                          FontSize="{DynamicResource FontSize14}"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          HorizontalAlignment="Center"
+                                          TextWrapping="Wrap"
+                                          TextAlignment="Center"
+                                          Margin="0,8,0,0"/>
+                            </StackPanel>
+                            
+                            <!-- Статус -->
+                            <Border Grid.Row="2"
+                                   Background="{DynamicResource AccentBrush}"
+                                   CornerRadius="4"
+                                   Padding="8,4"
+                                   HorizontalAlignment="Center">
+                                <TextBlock Text="Активно"
+                                          FontSize="{DynamicResource FontSize12}"
+                                          Foreground="White"
+                                          FontWeight="Medium"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Остальные плитки - disabled (для будущего расширения) -->
+                    <Border Style="{StaticResource Card}"
+                            Width="280" Height="180"
+                            Margin="0,0,16,16"
+                            Opacity="0.5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <Path Grid.Row="0"
+                                  Data="{StaticResource IconSettings}"
+                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                  Stroke="{DynamicResource TextSecondaryBrush}"
+                                  StrokeThickness="2"
+                                  Width="48" Height="48"
+                                  Stretch="Uniform"
+                                  HorizontalAlignment="Center"/>
+                            
+                            <StackPanel Grid.Row="1" 
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,16,0,0">
+                                <TextBlock Text="Клиенты"
+                                          FontSize="{DynamicResource FontSize20}"
+                                          FontWeight="SemiBold"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          HorizontalAlignment="Center"/>
+                                
+                                <TextBlock Text="Скоро доступно"
+                                          FontSize="{DynamicResource FontSize14}"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,8,0,0"/>
+                            </StackPanel>
+                            
+                            <Border Grid.Row="2"
+                                   Background="{DynamicResource BorderBrush}"
+                                   CornerRadius="4"
+                                   Padding="8,4"
+                                   HorizontalAlignment="Center">
+                                <TextBlock Text="Недоступно"
+                                          FontSize="{DynamicResource FontSize12}"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          FontWeight="Medium"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Ещё одна плитка - disabled -->
+                    <Border Style="{StaticResource Card}"
+                            Width="280" Height="180"
+                            Margin="0,0,16,16"
+                            Opacity="0.5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <Path Grid.Row="0"
+                                  Data="{StaticResource IconHistory}"
+                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                  Stroke="{DynamicResource TextSecondaryBrush}"
+                                  StrokeThickness="2"
+                                  Width="48" Height="48"
+                                  Stretch="Uniform"
+                                  HorizontalAlignment="Center"/>
+                            
+                            <StackPanel Grid.Row="1" 
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,16,0,0">
+                                <TextBlock Text="Заказы"
+                                          FontSize="{DynamicResource FontSize20}"
+                                          FontWeight="SemiBold"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          HorizontalAlignment="Center"/>
+                                
+                                <TextBlock Text="Скоро доступно"
+                                          FontSize="{DynamicResource FontSize14}"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,8,0,0"/>
+                            </StackPanel>
+                            
+                            <Border Grid.Row="2"
+                                   Background="{DynamicResource BorderBrush}"
+                                   CornerRadius="4"
+                                   Padding="8,4"
+                                   HorizontalAlignment="Center">
+                                <TextBlock Text="Недоступно"
+                                          FontSize="{DynamicResource FontSize12}"
+                                          Foreground="{DynamicResource TextSecondaryBrush}"
+                                          FontWeight="Medium"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    
+                </UniformGrid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
